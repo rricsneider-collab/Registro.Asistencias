@@ -1,0 +1,199 @@
+@charset "UTF-8";
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    overflow: hidden;
+    color: #fff;
+}
+
+#background-layer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    filter: blur(8px) brightness(0.7);
+    transform: scale(1.1);
+    transition: background-image 1.5s ease-in-out; 
+}
+
+#overlay-layer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: rgba(0, 0, 0, 0.4);
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+}
+
+h2 {
+    color: #4ac3ef;
+    text-align: center;
+    margin-bottom: 8px;
+    font-size: 26px;
+    font-weight: 700;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.card p {
+    text-align: center;
+    color: #e0e0e0;
+    margin-bottom: 25px;
+    font-size: 16px;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.row {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 5px;
+}
+
+.row input {
+    flex: 1; 
+    width: 0; 
+}
+
+label {
+    font-size: 14px;
+    color: #4ac3ef;
+    font-weight: 600;
+    margin-top: 10px;
+    margin-left: 3px;
+    display: block;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+input[type="text"],
+input[type="number"],
+input[type="email"],
+input[type="tel"],
+input[type="time"],
+input[type="date"],
+select,
+textarea {
+    width: 100%;
+    padding: 14px 18px;
+    margin: 8px 0;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    font-size: 15px;
+    background-color: rgba(0, 0, 0, 0.3);
+    color: #fff;
+    transition: all 0.2s ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #cfd8dc;
+    opacity: 0.7;
+}
+
+input, select, textarea {
+    color: #fff !important; 
+}
+
+select option {
+    background-color: #2c3e50;
+    color: #fff;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #4ac3ef;
+    background-color: rgba(0, 0, 0, 0.5);
+    box-shadow: 0 0 0 3px rgba(74, 195, 239, 0.3);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+button[type="submit"] {
+    width: 100%;
+    padding: 18px;
+    background-color: #2ecc71;
+    color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 25px;
+    display: block;
+    align-self: center;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 5px 15px rgba(46, 204, 113, 0.4);
+}
+
+button[type="submit"]:hover {
+    background-color: #27ae60;
+    box-shadow: 0 7px 20px rgba(46, 204, 113, 0.6);
+    transform: translateY(-2px);
+}
+
+button[type="submit"]:active {
+    transform: translateY(1px);
+    box-shadow: 0 3px 10px rgba(46, 204, 113, 0.4);
+}
+
+button[type="submit"]:disabled {
+    background-color: #95a5a6;
+    cursor: not-allowed;
+    opacity: 0.8;
+    transform: none;
+    box-shadow: none;
+}
+
+@media (max-width: 480px) {
+    .card {
+        padding: 20px;
+    }
+    .row {
+        flex-direction: column;
+        gap: 0;
+    }
+    .row input {
+        width: 100%;
+    }
+    h2 {
+        font-size: 22px;
+    }
+}

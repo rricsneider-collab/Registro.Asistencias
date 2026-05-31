@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro Victorino Santaella</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="logo.png">
+    <script>
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('sw.js');
+      }
+    </script>
+</head>
+<body>
+    <div id="background-layer"></div>
+    <div id="overlay-layer"></div>
+
+    <div class="main-container">
+        <section class="card">
+            <h2>Centro Tecnológico Victorino Santaella</h2>
+            <p>Registro de Usuarios</p>
+            <form id="user-form">
+                <div class="row">
+                    <input type="text" name="nombres" placeholder="Nombres" required>
+                    <input type="text" name="apellidos" placeholder="Apellidos" required>
+                </div>
+                <div class="row">
+                    <input type="number" name="cedula" placeholder="Cédula de Identidad" required>
+                    <input type="tel" name="telefono" placeholder="Número de Teléfono" required>
+                </div>
+                <input type="email" name="correo" placeholder="Correo Electrónico">
+                
+                <div class="row">
+                    <div style="width: 100%;">
+                        <label>Sexo</label>
+                        <select name="sexo" required>
+                            <option value="">Seleccione...</option>
+                            <option value="Masculino">Masculino</option>
+                            <option value="Femenino">Femenino</option>
+                        </select>
+                    </div>
+                    <div style="width: 100%;">
+                        <label>Comunidad / Sector</label>
+                        <input type="text" name="residencia" placeholder="Comunidad / Sector" required>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div style="width: 100%;">
+                        <label>Fecha de Nacimiento</label>
+                        <input type="date" name="fecha_nacimiento" required>
+                    </div>
+                    <div style="width: 100%;">
+                        <label>Fecha de Ingreso</label>
+                        <input type="date" name="fecha_ingreso" required>
+                    </div>
+                </div>
+
+                <textarea name="direccion" placeholder="Dirección detallada" rows="2"></textarea>
+                
+                <select name="area" required>
+                    <option value="Alfabetización">Alfabetización</option>
+                </select>
+
+                <div class="row">
+                    <div style="width: 100%;">
+                        <label>Hora Entrada</label>
+                        <input type="time" name="hora_entrada" required>
+                    </div>
+                    <div style="width: 100%;">
+                        <label>Hora Salida</label>
+                        <input type="time" name="hora_salida">
+                    </div>
+                </div>
+
+                <button type="submit" id="submitBtn">Guardar Registro</button>
+            </form>
+        </section>
+    </div>
+
+    <script>
+        const scriptURL = 'registrar.php'; 
+    const form = document.getElementById('user-form');
+
+    form.addEventListener('submit', e => {
+        e.preventDefault();
+        const btn = document.getElementById('submitBtn');
+        btn.disabled = true;
+        btn.innerText = "Registrando...";
+
+        fetch(scriptURL, { method: 'POST', body: new FormData(form)})
+        .then(response => response.json())
+        .then(data => {
+            if(data.status === "success") {
+               alert("✅ ¡Registro guardado en la base de datos con éxito!");
+            form.reset();
+            } else {
+               alert("❌ Error en el servidor: " + data.message);
+            }
+            btn.disabled = false;
+            btn.innerText = "Guardar Registro";
+        })
+        .catch(error => {
+            alert("Error: No se pudo conectar con el servidor");
+            btn.disabled = false;
+            btn.innerText = "Reintentar";
+        });
+    });
+
+        const imagenesFondo = [
+            'fondo1.jpg',
+            'fondo2.jpg',
+            'fondo3.jpg',
+            'fondo4.jpg'
+        ];
+
+        let indiceActual = 0;
+        const backgroundLayer = document.getElementById('background-layer');
+
+        function cambiarFondo() {
+            backgroundLayer.style.backgroundImage = `url(${imagenesFondo[indiceActual]})`;
+            indiceActual = (indiceActual + 1) % imagenesFondo.length;
+        }
+
+        cambiarFondo();
+        setInterval(cambiarFondo, 5000);
+    </script>
+</body>
+</html>
